@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chop & Cheese Co.</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="city-background"></div>
+
+    <header>
+        <div class="header-content">
+            <h1>CHOP & CHEESE CO.</h1>
+            <p>Sandwich & Beer • New York Style</p>
+        </div>
+    </header>
+
+    <main class="menu-container">
+        <img src="{{ url_for('static', filename='menu_comida.jpg') }}" alt="Cardápio Lanches" class="menu-img">
+        <img src="{{ url_for('static', filename='menu_bebida.jpg') }}" alt="Cardápio Bebidas" class="menu-img">
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>📍 São Paulo - SP</p>
+            
+            <div class="delivery-area">
+                <a href="https://wa.me/5511998798357?text=Ol%C3%A1%2C%20vi%20o%20card%C3%A1pio%20digital%20e%20gostaria%20de%20fazer%20um%20pedido%21" target="_blank" class="btn-whatsapp">
+                    FAZER PEDIDO NO WHATSAPP
+                </a>
+                
+                <a href="#" class="btn-delivery">
+                    PEDIR NO IFOOD / 99 FOOD
+                </a>
+            </div>
+            
+            <div class="social-mini">
+                <p>@OFICIALCHOPCHEESE.SP</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

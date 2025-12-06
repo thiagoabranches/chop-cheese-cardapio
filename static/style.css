@@ -1,0 +1,206 @@
+/* --- RESET BÁSICO --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f0f0; /* Cor de segurança caso as imagens não carreguem */
+}
+
+/* --- CAMADA 1: AS CIDADES (NY e SP) --- */
+.city-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Fica no fundo de tudo */
+    
+    /* Configuração das Imagens: NY na Esquerda, SP na Direita */
+    background-image: url('ny.jpg'), url('sp.jpg');
+    background-position: left center, right center;
+    background-repeat: no-repeat;
+    background-size: 50% 100%; /* Divide a tela no meio */
+    
+    /* Efeitos Visuais */
+    opacity: 0.4; /* Translucidez (ajuste se quiser mais forte ou fraco) */
+    filter: grayscale(100%); /* Preto e branco para ficar chique */
+}
+
+/* --- CAMADA 2: O PADRÃO XADREZ (Overlay) --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Fica na frente das cidades, mas atrás do site */
+    
+    /* O gradiente que cria o xadrez azul e transparente */
+    background-image:
+        linear-gradient(45deg, rgba(26, 35, 126, 0.2) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(26, 35, 126, 0.2) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(26, 35, 126, 0.2) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(26, 35, 126, 0.2) 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+}
+
+/* --- CABEÇALHO --- */
+header {
+    background-color: #ffffff;
+    /* Padrão xadrez decorativo no header (mais forte) */
+    background-image:
+        linear-gradient(45deg, #1a237e 25%, transparent 25%),
+        linear-gradient(-45deg, #1a237e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a237e 75%),
+        linear-gradient(-45deg, transparent 75%, #1a237e 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    padding: 3rem 1rem;
+    border-bottom: 8px solid #1a237e;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 10;
+}
+
+/* TÍTULO (Estilo Placa) */
+header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #000;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 15px 30px;
+    border: 4px solid #000;
+    border-radius: 4px;
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.8);
+    margin-bottom: 20px;
+    max-width: 95%;
+    display: inline-block;
+}
+
+header p {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    background-color: #1a237e;
+    color: #fff;
+    padding: 8px 25px;
+    border: 2px solid white;
+    box-shadow: 4px 4px 0px #000;
+    display: block; 
+    width: fit-content;
+    margin: 0 auto;
+}
+
+/* --- CONTEÚDO PRINCIPAL (CARDÁPIO) --- */
+.menu-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white; /* Fundo branco para garantir leitura */
+    box-shadow: 0 0 30px rgba(0,0,0,0.6); /* Sombra forte para destacar */
+    min-height: 80vh;
+    position: relative;
+    z-index: 5;
+}
+
+.menu-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 4px solid #1a237e;
+}
+
+/* --- RODAPÉ --- */
+footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 5px solid #1a237e;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+footer p { margin-bottom: 15px; font-size: 1.1rem; }
+
+.delivery-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+/* BOTÕES (Estilo Mobile Friendly) */
+.btn-whatsapp, .btn-delivery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 18px 20px;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    color: white;
+    transition: transform 0.1s;
+    line-height: 1.2;
+}
+
+.btn-whatsapp {
+    background-color: #25D366;
+    box-shadow: 0 4px 0 #128C7E;
+    border: 2px solid white;
+}
+
+.btn-delivery {
+    background-color: #e53935;
+    box-shadow: 0 4px 0 #b71c1c;
+    border: 2px solid white;
+}
+
+.btn-whatsapp:active, .btn-delivery:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.social-mini {
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    font-family: 'Oswald', sans-serif;
+}
+
+/* --- OTIMIZAÇÃO PARA CELULAR --- */
+@media (max-width: 600px) {
+    /* Esconde o fundo de cidades no celular para ficar mais leve e limpo */
+    .city-background { display: none; }
+    
+    header { padding: 2rem 1rem; }
+    header h1 { font-size: 1.8rem; padding: 10px 15px; }
+    
+    /* Cardápio ocupa 100% da tela */
+    .menu-container { width: 100%; box-shadow: none; }
+    
+    footer { width: 100%; padding: 30px 15px; }
+}
